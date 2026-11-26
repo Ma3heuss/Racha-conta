@@ -1,7 +1,14 @@
+import { 
+  calcularGorjeta, 
+  paraCentavos, 
+  formatarReais, 
+  lerValor, 
+  lerPessoas 
+} from './conta.js';
 
-import { calcularGorjeta, paraCentavos, formatarReais, lerValor, lerPessoas } from './conta.js';
 
-// Testes da gorjeta
+//teste do calcularGorjeta
+
 test('gorjeta de 10% sobre R$ 187,50 é R$ 18,75', () => {
   expect(calcularGorjeta(18750, 10)).toBe(1875);
 });
@@ -20,24 +27,31 @@ test('sem o percentual, a gorjeta é de 10%', () => {
 });
 
 
-// Testes para paraCentavos
+// teste do paraCentavos
+
 test.each([
   [187.5, 18750],
   [72.9, 7290],
-  [0.1 + 0.2, 30],
-])('paraCentavos(%f) retorna %i', (reais, esperado) => {
-  expect(paraCentavos(reais)).toBe(esperado);
+])('paraCentavos %d dá %i', (reais, esperado) => {
+  expect(paraCentavos(reais, esperado)).toBe(esperado);
+});
+
+test('paraCentavos %d dá i%', () => {
+  expect(paraCentavos(0.1 + 0.2)).toBe(30);
 });
 
 
-// Testes para formatarReais
+// Teste do formatarReais
+
 test.each([
   [18750, 'R$ 187,50'],
   [5, 'R$ 0,05'],
-])('formatarReais(%i) retorna %s', (centavos, esperado) => {
-  expect(formatarReais(centavos)).toBe(esperado);
+])('formatarReais %i dá %s', (centavos, esperado) => {
+  expect(formatarReais(centavos, esperado)).toBe(esperado);
 });
 
+
+// teste do lerValor
 
 test.each([
   ['187,50', 18750],
@@ -51,7 +65,7 @@ test.each([
 });
 
 
-// ler pessoas
+// teste do lerPessoas
 
 test.each([
   ['4', 4],
