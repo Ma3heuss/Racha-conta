@@ -24,17 +24,33 @@ if (process.argv[3]) {
   pessoas = lerPessoas(process.argv[3]);
 }
 
-if (pessoas === null) {
+
+
+// subtotal centavos
+let subtotalCentavos = paraCentavos(subtotal);
+if (process.argv[2]) {
+  subtotalCentavos = lerValor(process.argv[2]);
+}
+
+
+// erro subtotal
+if (subtotalCentavos  === null) {
+  console.log(`Valor invalido: "${process.argv[2]}". Digite como 187,50 ou "RS 187,50" `)
+}
+
+else if (pessoas === null) {
   console.log(`Número de pessoas inválido: "${process.argv[3]}". Digite um número inteiro de 1 a 50.`);
-} else {
+}
+else if (pessoas <= 0) {
+  console.log(`Número de pessoas inválido: "${process.argv[3]}". Digite um número inteiro de 1 a 50.`)
+}
+
+else {
+
+
 
   // DECLARAÇÃO DAS VARIÁVEIS
 
-  // subtotal centavos
-  let subtotalCentavos = paraCentavos(subtotal);
-  if (process.argv[2]) {
-    subtotalCentavos = lerValor(process.argv[2]);
-  }
 
   const gorjetaCentavos = calcularGorjeta(subtotalCentavos, conta.gorjeta);
   const totalCentavos = subtotalCentavos + gorjetaCentavos;
