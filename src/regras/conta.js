@@ -54,3 +54,30 @@ export function lerPessoas(texto) {
   }
   return null;
 }
+
+// funcao somarItens, que recebe a lista de itens r devolve a soma em centavos 
+// aula repeticoes 
+export function somarItens(itens) {
+  let soma = 0;
+  for (const item of itens) {
+    soma = soma + paraCentavos(item.preco) * item.quantidade;
+  }
+  return soma;
+}
+
+// a funcao dividirConta(total, pessoas), que recebe o total em centavos e devolve um lista com a parte de cada pessoas
+// aula repeticoes
+
+export function dividirConta(total, pessoas) {
+  const parte = Math.floor(total / pessoas);
+  const sobra = total % pessoas;
+  const partes = [];
+  for (let i = 0; i < pessoas; i++) {
+    if (i < sobra) {
+      partes.push(parte + 1);
+    } else {
+      partes.push(parte);
+    }
+  }
+  return partes;
+}

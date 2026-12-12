@@ -3,7 +3,9 @@ import {
   paraCentavos, 
   formatarReais, 
   lerValor, 
-  lerPessoas 
+  lerPessoas,
+  somarItens,
+  dividirConta
 } from './conta.js';
 
 
@@ -88,4 +90,51 @@ test.each([
 
 test.each(['', '0', '51', '2,5', '-3', 'três'])('lerPessoas("%s") dá null', (texto) => {
   expect(lerPessoas(texto)).toBe(null);
+});
+
+
+// Dois testes da somarItens: a conta de exemplo e a lista vazia
+// aula repeticoes 
+
+test('somarItens soma a conta de exemplo em centavos', () => {
+  const itens = [
+    { descricao: 'Pizza grande marguerita', quantidade: 1, preco: 72.9 },
+    { descricao: 'Pizza grande calabresa', quantidade: 1, preco: 68.9 },
+    { descricao: 'Refrigerante 2 litros', quantidade: 2, preco: 14.5 },
+    { descricao: 'Petit gâteau', quantidade: 1, preco: 16.7 },
+  ];
+  expect(somarItens(itens)).toBe(18750);
+});
+
+test('somarItens de uma lista vazia dá 0', () => {
+  expect(somarItens([])).toBe(0);
+});
+
+
+// seis testes da dividirConta: um por linha da tabela e um para a soma das partes
+
+
+test.each([
+  [10000, 3, [3334, 3333, 3333]],
+  [20625, 4, [5157, 5156, 5156, 5156]],
+  [11000, 3, [3667, 3667, 3666]],
+  [9000, 1, [9000]],
+  [2, 3, [1, 1, 0]],
+])(
+  "dividirConta(%i, %i) deve retornar %j",
+  (total, pessoas, esperado) => {
+    expect(dividirConta(total, pessoas)).toEqual(esperado);
+  }
+);
+
+test("a soma das partes deve ser igual ao total", () => {
+  const partes = dividirConta(20625, 4);
+
+  let soma = 0;
+
+  for (const parte of partes) {
+    soma = soma + parte;
+  }
+
+  expect(soma).toBe(20625);
 });
