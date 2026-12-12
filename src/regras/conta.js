@@ -81,3 +81,37 @@ export function dividirConta(total, pessoas) {
   }
   return partes;
 }
+
+
+// a funcao formatarDaraHora(data), que recebe uma data e devolve um texto como 28/10/2026 19:42
+// aula: datas, recibo e a pagina web
+
+export function formatarDataHora(data) {
+  const dia = String(data.getDate()).padStart(2,"0");
+  const mes = String(data.getMonth() + 1).padStart(2,"0");
+  const ano = String(data.getFullYear());
+  const hora = String(data.getHours()).padStart(2,"0");
+  const minutos = String(data.getMinutes()).padStart(2,"0");
+
+  return `${dia}/${mes}/${ano} ${hora}:${minutos}`;
+}
+
+// a funcao montarRecibo(dados), que devolve o recibo inteiro num texto so, sem imprimir
+
+export function montarRecibo(dados) {
+  const gorjeta = calcularGorjeta(dados.subtotal, dados.percentual);
+  const total = dados.subtotal + gorjeta;
+  const partes = dividirConta(total, dados.pessoas);
+
+  const linhas = [];
+
+  linhas.push(dados.restaurante);
+  linhas.push(formatarDataHora(dados.data));
+  linhas.push(`Subtotal: ${formatarReais(dados.subtotal)}`);
+  linhas.push(`Gorjeta (${dados.percentual}%): ${formatarReais(gorjeta)}`);
+  linhas.push(`Total: ${formatarReais(total)}`);
+  for (let i = 0; i < partes.length; i++) {
+    linhas.push(`Pessoa ${i + 1}: ${formatarReais(partes[i])}`);
+  }
+  return linhas.join('\n');
+}
